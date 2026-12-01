@@ -48,9 +48,9 @@ config:
   KC_HOSTNAME_STRICT: "false"
 
 service:
-  loadBalancer:
+   loadBalancer:
     enabled: true
-    loadBalancerIP: 
+    loadBalancerIP: "" 
 
 serviceAccount:
   create: true
