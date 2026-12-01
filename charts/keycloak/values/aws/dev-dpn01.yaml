@@ -27,11 +27,11 @@ namespace: ns-dpn-01
 imagePullSecret: ghcr-pull-secret
 
 image:
-  repository: <<your specific value>>/keycloak
+  repository: ghcr.io/energy-dsi/keycloak
 
 postgres:
   image:
-    repository: <<your specific value>>/postgres
+    repository:  ghcr.io/energy-dsi/postgres
   persistence:
     storageClassName: gp3
 
@@ -50,13 +50,13 @@ config:
 service:
   loadBalancer:
     enabled: true
-    loadBalancerIP: <<your specific value>>
+    loadBalancerIP: 
 
 serviceAccount:
   create: true
   automountServiceAccountToken: true   # required for IRSA
   annotations:
-    eks.amazonaws.com/role-arn: "<<your specific value>>"
+    eks.amazonaws.com/role-arn: "dpn-keycloak-secrets-role"
 
 secretsManager:
   enabled: true
