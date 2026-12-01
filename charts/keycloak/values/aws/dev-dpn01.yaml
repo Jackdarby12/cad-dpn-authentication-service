@@ -54,9 +54,9 @@ service:
 
 serviceAccount:
   create: true
-  automountServiceAccountToken: true   # required for IRSA
+  automountServiceAccountToken: true
   annotations:
-    eks.amazonaws.com/role-arn: "dpn-keycloak-secrets-role"
+    eks.amazonaws.com/role-arn: "arn:aws:iam::211663170959:role/dpn-keycloak-secrets-role"
 
 secretsManager:
   enabled: true
