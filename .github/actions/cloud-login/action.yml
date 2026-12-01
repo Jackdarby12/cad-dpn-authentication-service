@@ -137,20 +137,20 @@ runs:
     # dpn-cd-data-pipelines-aws-poc.yml.
     - name: Configure AWS credentials (OIDC bootstrap role)
       if: inputs.cloud == 'aws'
-      uses: aws-actions/configure-aws-credentials@v6
+      uses: aws-actions/configure-aws-credentials@v4
       with:
-        role-to-assume: <<your specific value>>
+        role-to-assume: arn:aws:iam::211663170959:role/OIDC-DPN-Role
         role-session-name: gha-oidc-bootstrap
         aws-region: ${{ inputs.aws-region }}
 
-    - name: Assume target account role
-      if: inputs.cloud == 'aws'
-      uses: aws-actions/configure-aws-credentials@v6
-      with:
-        role-chaining: true
-        role-to-assume: arn:aws:iam::${{ inputs.aws-account-id }}:role/oidc_github_runner_admin
-        role-session-name: gha-target-account
-        aws-region: ${{ inputs.aws-region }}
+    #- name: Assume target account role
+      #if: inputs.cloud == 'aws'
+      #uses: aws-actions/configure-aws-credentials@v4
+      #with:
+        #role-chaining: true
+        #role-to-assume: arn:aws:iam::${{ inputs.aws-account-id }}:role/oidc_github_runner_admin
+        #role-session-name: gha-target-account
+        #aws-region: ${{ inputs.aws-region }}
 
     - name: Ensure AWS CLI is installed
       if: inputs.cloud == 'aws'
@@ -178,7 +178,7 @@ runs:
       uses: azure/setup-helm@v4
       with:
         version: 'v3.17.3'
-
+        
     - name: EKS Context
       if: inputs.cloud == 'aws'
       shell: bash
