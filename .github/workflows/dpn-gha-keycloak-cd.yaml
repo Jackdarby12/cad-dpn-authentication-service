@@ -62,7 +62,7 @@ env:
   KEYCLOAK_FULL_NAME: dpn-keycloak
   POSTGRES_FULL_NAME: dpn-keycloak-postgres
   VALUES_FILE: charts/keycloak/values/${{ inputs.cloud }}/${{ inputs.environment }}-${{ inputs.cluster }}.yaml
-  HUB_ROLE_ARN: <<your specific value>>
+  HUB_ROLE_ARN: arn:aws:iam::211663170959:role/OIDC-DPN-Role
 
 permissions:
   id-token: write
